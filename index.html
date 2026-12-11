@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rozbor">
+<title>Rozbor partií</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light;--bg:#eef0f4;--card:#fff;--ink:#1c2233;--mut:#5d667c;--line:#d5d9e3;--acc:#3b4cc0;--onacc:#fff;--sqL:#e6e2d8;--sqD:#7d8aa8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141824;--card:#1e2434;--ink:#e8ebf4;--mut:#9aa3ba;--line:#333b52;--acc:#93a2ff;--onacc:#141824;--sqL:#c9c6be;--sqD:#5f6b89}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:env(safe-area-inset-top) 12px calc(20px + env(safe-area-inset-bottom));max-width:520px;margin:auto}
+h1,h2{font-family:Georgia,serif;font-weight:700}h1{font-size:28px;padding:14px 0 10px}h2{font-size:19px;margin:18px 0 8px}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+button{cursor:pointer}button.p{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+input,textarea,select{width:100%}textarea{min-height:110px;font-size:14px}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1}.mut{color:var(--mut);font-size:14px}
+.game{display:block;width:100%;text-align:left;margin:6px 0}.game b{display:block}
+.hide{display:none!important}
+#boardwrap{display:flex;gap:6px;margin:8px 0}
+#bar{width:12px;background:#33384a;border-radius:4px;overflow:hidden;display:flex;flex-direction:column-reverse}#fill{background:#f4f4f4;height:50%;transition:height .25s}
+#board{flex:1;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;container-type:inline-size;position:relative;user-select:none}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font:10.5cqw/1 "Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",serif;aspect-ratio:1}
+.l{background:var(--sqL)}.d{background:var(--sqD)}
+.wp{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000,0 0 1px #000}.bp{color:#111;text-shadow:0 0 1px #fff8}
+.last{box-shadow:inset 0 0 0 99px #f2c94c66}.sel{box-shadow:inset 0 0 0 4px #f2c94c}
+.dot::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#0005}
+.badge{position:absolute;top:-4px;right:-4px;z-index:2;min-width:20px;height:20px;border-radius:10px;font:700 11px/20px system-ui;text-align:center;color:#fff;text-shadow:none;padding:0 3px}
+svg.arrow{position:absolute;inset:0;pointer-events:none}
+#info{background:var(--card);border-radius:10px;padding:10px 12px;min-height:66px}
+.tag{display:inline-block;color:#fff;border-radius:6px;padding:0 7px;font-weight:700;margin-right:6px}
+#moves{display:flex;overflow-x:auto;gap:4px;padding:6px 0}#moves button{white-space:nowrap;padding:6px 9px;min-height:36px;font-size:14px}#moves button.cur{border-color:var(--acc);border-width:2px}
+#graph{width:100%;height:80px;background:#33384a;border-radius:8px;display:block}
+nav{display:flex;gap:6px;margin:12px 0}nav button{flex:1;padding:8px 2px;font-size:14px}nav button.cur{border-color:var(--acc);border-width:2px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}td:first-child,th:first-child{text-align:left}
+.meter{height:8px;background:var(--line);border-radius:4px;margin:4px 0}.meter i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.skill{margin:12px 0}
+progress{width:100%;height:12px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<section id="home">
+<h1>♞ Rozbor partií</h1>
+<h2>Moje hry z chess.com</h2>
+<div class="row"><input id="user" placeholder="Tvoje přezdívka" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="p" id="find" style="flex:0 0 auto">Najít hry</button></div>
+<select id="month" class="hide" aria-label="Měsíc"></select>
+<p id="msg" class="mut" role="status"></p>
+<div id="games"></div>
+<h2>Nebo vlož PGN</h2>
+<textarea id="pgn" placeholder="Sem vlož PGN partie"></textarea>
+<div class="row"><select id="side" aria-label="Za koho jsem hrál"><option value="w">Hrál jsem bílými</option><option value="b">Hrál jsem černými</option></select><button class="p" id="go">Rozebrat</button></div>
+<input type="file" id="file" accept=".pgn,.txt" aria-label="Nahrát PGN soubor">
+<h2>Síla rozboru</h2>
+<select id="speed"><option value="250">Rychlý</option><option value="700" selected>Normální</option><option value="2000">Důkladný (pomalejší)</option></select>
+</section>
+<section id="loading" class="hide"><h1>Počítám…</h1><progress id="prog" max="100" value="0"></progress><p id="ltext" class="mut"></p><div class="row"><button id="cancel">Zrušit</button></div></section>
+<section id="game" class="hide">
+<div class="row"><button id="back" style="flex:0 0 auto">‹ Zpět</button><button id="flip" style="flex:0 0 auto">Otočit</button></div>
+<nav><button data-t="review" class="cur">Rozbor</button><button data-t="stats">Hodnocení</button><button data-t="train">Moje chyby</button><button data-t="legend">Co je co</button></nav>
+<div id="play">
+<div id="top" class="mut"></div>
+<div id="boardwrap"><div id="bar"><div id="fill"></div></div><div id="board"></div></div>
+<div id="bottom" class="mut"></div>
+<div id="info" role="status"></div>
+</div>
+<div id="review">
+<div class="row"><button id="first" aria-label="Začátek">⏮</button><button id="prev" aria-label="Předchozí">◀</button><button id="next" class="p" aria-label="Další">▶</button><button id="end" aria-label="Konec">⏭</button></div>
+<div id="moves"></div><svg id="graph" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+</div>
+<div id="train" class="hide"><div class="row"><button id="hint">Nápověda</button><button id="solve">Ukázat řešení</button><button id="again">Znovu</button><button id="nextm" class="p">Další chyba</button></div></div>
+<div id="stats" class="hide"></div>
+<div id="legend" class="hide"></div>
+</section>
+<script>
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const sqName=i=>'abcdefgh'[i%8]+(8-(i>>3));
+const sqIdx=s=>(8-+s[1])*8+'abcdefgh'.indexOf(s[0]);
+const isW=p=>p!==''&&p===p.toUpperCase();
+function fromFen(f){const [pl,t,c,ep,hm,fm]=f.trim().split(/\s+/);const b=[];for(const ch of pl){if(ch==='/')continue;if(ch>='1'&&ch<='8')for(let i=0;i<+ch;i++)b.push('');else b.push(ch)}
+return{b,w:t!=='b',c:c&&c!=='-'?c:'',ep:ep&&ep!=='-'?sqIdx(ep):-1,hm:+hm||0,fm:+fm||1}}
+function toFen(s){let o='';for(let r=0;r<8;r++){let e=0;for(let f=0;f<8;f++){const p=s.b[r*8+f];if(!p)e++;else{if(e)o+=e;e=0;o+=p}}if(e)o+=e;if(r<7)o+='/'}
+return `${o} ${s.w?'w':'b'} ${s.c||'-'} ${s.ep<0?'-':sqName(s.ep)} ${s.hm} ${s.fm}`}
+const KN=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],DG=[[1,1],[1,-1],[-1,1],[-1,-1]],OR=[[1,0],[-1,0],[0,1],[0,-1]],ALL=DG.concat(OR);
+const on=(r,f)=>r>=0&&r<8&&f>=0&&f<8;
+function targets(b,i){const p=b[i],t=p.toLowerCase(),r=i>>3,f=i%8,o=[];
+if(t==='p'){const d=isW(p)?-1:1;for(const df of[-1,1])if(on(r+d,f+df))o.push((r+d)*8+f+df);return o}
+const dirs=t==='n'?KN:t==='b'?DG:t==='r'?OR:ALL,slide='brq'.includes(t);
+for(const[dr,df]of dirs){let y=r+dr,x=f+df;while(on(y,x)){o.push(y*8+x);if(!slide||b[y*8+x])break;y+=dr;x+=df}}return o}
+function attacked(b,sq,byW){for(let i=0;i<64;i++)if(b[i]&&isW(b[i])===byW&&targets(b,i).includes(sq))return true;return false}
+function inCheck(s,w=s.w){return attacked(s.b,s.b.indexOf(w?'K':'k'),!w)}
+function pseudo(s){const o=[],b=s.b;for(let i=0;i<64;i++){const p=b[i];if(!p||isW(p)!==s.w)continue;const t=p.toLowerCase();
+if(t==='p'){const d=s.w?-8:8,last=s.w?0:7,start=s.w?6:1;const add=(to,x)=>{if((to>>3)===last)for(const pr of'qrbn')o.push({f:i,t:to,p:pr});else o.push({f:i,t:to,...x})};
+if(!b[i+d]){add(i+d);if((i>>3)===start&&!b[i+2*d])o.push({f:i,t:i+2*d,dbl:1})}
+for(const to of targets(b,i)){if(b[to]&&isW(b[to])!==s.w)add(to);else if(to===s.ep)o.push({f:i,t:to,ep:1})}}
+else{for(const to of targets(b,i))if(!b[to]||isW(b[to])!==s.w)o.push({f:i,t:to})
+if(t==='k'){const h=s.w?60:4,R=s.w?'R':'r',e=!s.w;if(i===h&&!attacked(b,h,e)){
+if(s.c.includes(s.w?'K':'k')&&b[h+3]===R&&!b[h+1]&&!b[h+2]&&!attacked(b,h+1,e))o.push({f:h,t:h+2,castle:1});
+if(s.c.includes(s.w?'Q':'q')&&b[h-4]===R&&!b[h-1]&&!b[h-2]&&!b[h-3]&&!attacked(b,h-1,e))o.push({f:h,t:h-2,castle:1})}}}}return o}
+function play(s,m){const b=s.b.slice(),p=b[m.f],cap=b[m.t];b[m.t]=p;b[m.f]='';
+if(m.ep)b[m.t+(s.w?8:-8)]='';if(m.p)b[m.t]=s.w?m.p.toUpperCase():m.p;
+if(m.castle){const k=m.t>m.f,rf=k?m.f+3:m.f-4,rt=k?m.f+1:m.f-1;b[rt]=b[rf];b[rf]=''}
+let c=s.c;const drop=x=>c=c.replace(x,'');if(p==='K'){drop('K');drop('Q')}if(p==='k'){drop('k');drop('q')}
+for(const[q,x]of[[63,'K'],[56,'Q'],[7,'k'],[0,'q']])if(m.f===q||m.t===q)drop(x);
+return{b,w:!s.w,c,ep:m.dbl?(m.f+m.t)/2:-1,hm:(p.toLowerCase()==='p'||cap)?0:s.hm+1,fm:s.fm+(s.w?0:1)}}
+const legal=s=>pseudo(s).filter(m=>!inCheck(play(s,m),s.w));
+const uci=m=>sqName(m.f)+sqName(m.t)+(m.p||'');
+const fromUci=(s,u)=>legal(s).find(m=>uci(m)===u);
+function san(s,m,ms=legal(s)){const p=s.b[m.f].toUpperCase();let o;
+if(m.castle)o=m.t>m.f?'O-O':'O-O-O';else{const cap=s.b[m.t]||m.ep;
+if(p==='P')o=(cap?sqName(m.f)[0]+'x':'')+sqName(m.t)+(m.p?'='+m.p.toUpperCase():'');
+else{const alt=ms.filter(x=>x.t===m.t&&x.f!==m.f&&s.b[x.f]===s.b[m.f]);let d='';if(alt.length){if(!alt.some(x=>x.f%8===m.f%8))d=sqName(m.f)[0];else if(!alt.some(x=>(x.f>>3)===(m.f>>3)))d=sqName(m.f)[1];else d=sqName(m.f)}
+o=p+d+(cap?'x':'')+sqName(m.t)}}
+const n=play(s,m);if(inCheck(n))o+=legal(n).length?'+':'#';return o}
+function parsePgn(text){const head={};text=text.replace(/\r/g,'').replace(/^\uFEFF/,'');
+text.replace(/\[(\w+)\s+"([^"]*)"\]/g,(_,k,v)=>{if(!(k in head))head[k]=v});
+let body=text.replace(/\[\w+\s+"[^"]*"\]/g,' ').replace(/\{[^}]*\}/g,' ').replace(/;[^\n]*/g,' ');
+while(/\([^()]*\)/.test(body))body=body.replace(/\([^()]*\)/g,' ');
+const toks=body.replace(/\$\d+/g,' ').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(Boolean);
+let s=fromFen(head.FEN||START);const states=[s],moves=[];
+const clean=x=>x.replace(/0/g,'O').replace(/[+#!?=]/g,'');
+for(const t of toks){if(/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t))break;const ms=legal(s),m=ms.find(x=>clean(san(s,x,ms))===clean(t));
+if(!m)throw new Error('Nerozumím tahu "'+t+'". Zkontroluj, že je to celé PGN.');
+moves.push({m,san:san(s,m,ms),uci:uci(m)});s=play(s,m);states.push(s)}
+if(!moves.length)throw new Error('V textu nejsou žádné tahy.');return{head,states,moves}}
+const $=id=>document.getElementById(id);
+const CLS={brilliant:['Brilantní','!!','#0f9d94','Dobrá oběť materiálu.'],great:['Skvělý','!','#3d7fb8','Jediný tah, který držel pozici nebo vyhrával.'],best:['Nejlepší','★','#4c9a3f','Přesně tah, který by zahrál engine.'],excellent:['Výborný','✓','#6aa84f','Skoro stejně dobrý jako nejlepší.'],good:['Dobrý','○','#7f9c76','Rozumný tah, existoval o něco lepší.'],book:['Teorie','📖','#9a7b5b','Známý tah ze zahájení.'],forced:['Vynucený','→','#7a8197','Jiný legální tah nebyl.'],inaccuracy:['Nepřesnost','?!','#c99a12','Pozici jsi trochu zhoršil.'],mistake:['Chyba','?','#e07b24','Znatelně horší tah.'],miss:['Promarněná šance','✗','#d9534f','Soupeř chyboval a ty jsi to nevyužil.'],blunder:['Hrubka (blunder)','??','#c62f2f','Velká chyba: ztráta materiálu, mat nebo zahozená výhra.']};
+const BOOK=['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3','e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7','e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6','e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4','e4 e5 Nf3 d6 d4','e4 e5 Nc3 Nf6','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6','e4 c5 Nf3 Nc6 d4 cxd4 Nxd4','e4 c5 Nf3 e6 d4 cxd4 Nxd4','e4 c5 Nc3 Nc6','e4 c5 c3','e4 e6 d4 d5 Nc3 Nf6','e4 e6 d4 d5 e5 c5','e4 c6 d4 d5 Nc3 dxe4 Nxe4','e4 c6 d4 d5 e5 Bf5','e4 d5 exd5 Qxd5 Nc3 Qa5','e4 d6 d4 Nf6 Nc3 g6','d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7','d4 d5 c4 c6 Nf3 Nf6 Nc3','d4 d5 c4 dxc4','d4 d5 Bf4 Nf6 e3 c5','d4 d5 Nf3 Nf6','d4 Nf6 c4 g6 Nc3 Bg7 e4 d6','d4 Nf6 c4 e6 Nc3 Bb4','d4 Nf6 c4 e6 Nf3 b6','d4 Nf6 Bf4','c4 e5 Nc3 Nf6','c4 c5','Nf3 d5 g3'].map(x=>x.split(' '));
+const VAL={p:1,n:3,b:3,r:5,q:9,k:100};
+let engine,run=0,G=null,ply=0,flip=false,tab='review',T=null,sel=-1;
+
+async function getEngine(){if(engine)return engine;
+const url='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
+const w=new Worker(URL.createObjectURL(new Blob([`importScripts("${url}")`],{type:'text/javascript'})));
+await new Promise((ok,no)=>{const t=setTimeout(()=>{w.terminate();no(new Error('Engine se nenačetl. Zkontroluj internet a zkus to znovu.'))},30000);
+w.onmessage=e=>{if(e.data==='uciok'){clearTimeout(t);ok()}};w.onerror=()=>{clearTimeout(t);w.terminate();no(new Error('Engine se nenačetl. Zkontroluj internet.'))};w.postMessage('uci')});
+w.postMessage('setoption name MultiPV value 2');
+let queue=Promise.resolve();
+engine={eval(s,ms){const job=queue.then(()=>new Promise(ok=>{const lines=[];
+w.onmessage=e=>{const d=String(e.data);let m=d.match(/multipv (\d) score (cp|mate) (-?\d+).* pv (\S+)/);
+if(m&&!/bound/.test(d))lines[m[1]-1]={cp:m[2]==='cp'?+m[3]:(+m[3]>0?1:-1)*(10000-Math.abs(+m[3])),move:m[4]};
+if(d.startsWith('bestmove')){const best=d.split(' ')[1];ok({cp:lines[0]?lines[0].cp:0,best,second:lines[1]?lines[1].cp:null})}};
+w.postMessage('position fen '+toFen(s));w.postMessage('go movetime '+ms)}));queue=job;return job}};
+return engine}
+// výhodnost pro hráče na tahu v procentech
+const win=cp=>100/(1+Math.exp(-0.00368208*Math.max(-2000,Math.min(2000,cp))));
+async function evalPos(s,ms){if(!legal(s).length)return{cp:inCheck(s)?-10000:0,best:null,second:null,over:true};return(await getEngine()).eval(s,ms)}
+
+function see(s,sq){const caps=legal(s).filter(m=>m.t===sq).sort((a,b)=>VAL[s.b[a.f].toLowerCase()]-VAL[s.b[b.f].toLowerCase()]);
+if(!caps.length||!s.b[sq])return 0;return Math.max(0,VAL[s.b[sq].toLowerCase()]-see(play(s,caps[0]),sq))}
+
+function classify(g,ev){const out=[];for(let i=0;i<g.moves.length;i++){const s=g.states[i],n=g.states[i+1],mv=g.moves[i],E=ev[i];
+const before=win(E.cp),after=100-win(ev[i+1].cp),loss=Math.max(0,before-after),isBest=mv.uci===E.best||(ev[i+1].over&&ev[i+1].cp===-10000);
+const sans=g.moves.slice(0,i+1).map(x=>x.san),prev=out[i-1];let c;
+const piece=s.b[mv.m.f].toLowerCase(),got=s.b[mv.m.t]?VAL[s.b[mv.m.t].toLowerCase()]:0;
+const sac=piece!=='p'&&piece!=='k'&&see(n,mv.m.t)-got>=2;
+const recap=i>0&&g.moves[i-1].m.t===mv.m.t&&got>0;
+if(BOOK.some(l=>sans.every((x,k)=>l[k]===x)))c='book';
+else if(legal(s).length===1)c='forced';
+else if(sac&&loss<2&&after>=45&&before<95)c='brilliant';
+else if(isBest&&!recap&&E.second!==null&&before-win(E.second)>=15&&after>=40)c='great';
+else if(isBest)c='best';
+else if(prev&&['mistake','blunder'].includes(prev.c)&&loss>=10&&after>=40)c='miss';
+else if(loss>=20)c='blunder';else if(loss>=10)c='mistake';else if(loss>=5)c='inaccuracy';else if(loss>=2)c='good';else c='excellent';
+const acc=(c==='book'||c==='forced'||isBest)?100:Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669));
+const heavy=n.b.reduce((a,p)=>a+(p&&!'pk'.includes(p.toLowerCase())?VAL[p.toLowerCase()]:0),0);
+out.push({c,loss,acc,best:E.best,phase:heavy<=26?2:i<20?0:1})}return out}
+
+const clamp=x=>Math.max(0,Math.min(10,x));
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function skills(g,res,white){const me=p=>p&&isW(p)===white,K=white?'K':'k',home=white?[57,62,58,61]:[1,6,2,5];
+let castled=0,earlyQ=false,repeat=0,own=0;const moved=new Set();let dev=g.states[0];
+g.moves.forEach((x,i)=>{const s=g.states[i];if(s.w!==white)return;own++;const t=s.b[x.m.f].toLowerCase();
+if(x.m.castle)castled=own;
+if(own<=10){const out=4-home.filter(h=>'nb'.includes((s.b[h]||'x').toLowerCase())&&me(s.b[h])).length;
+if(t==='q'&&out<2)earlyQ=true;if('nbq'.includes(t)&&moved.has(x.m.f))repeat++;moved.add(x.m.t);dev=g.states[i+1]}});
+const left=home.filter(h=>me(dev.b[h])&&'nb'.includes(dev.b[h].toLowerCase())).length;
+const safety=[],center=[],activity=[];
+g.states.forEach((s,i)=>{if(i<12||i>60)return;
+if(s.b.includes(white?'q':'Q')){const k=s.b.indexOf(K),r=k>>3,f=k%8,d=white?-1:1;let shield=0,danger=0;
+for(let df=-1;df<=1;df++)for(let step=1;step<=2;step++)if(on(r+d*step,f+df)&&s.b[(r+d*step)*8+f+df]===(white?'P':'p')){shield++;break}
+for(const q of targets(s.b,k).concat(k))if(attacked(s.b,q,!white))danger++;
+const full=on(r,f-1)&&on(r,f+1)?3:2;
+safety.push(clamp(10-(full-Math.min(full,shield))*1.5-danger*1.2-((f===3||f===4)?2.5:0)-(r!==(white?7:0)?2:0)))}});
+g.states.forEach((s,i)=>{if(i<6||i>50)return;let c=0,m=0;
+for(const q of[27,28,35,36]){if(s.b[q])c+=me(s.b[q])?1:-1}
+for(let k=0;k<64;k++){const p=s.b[k];if(!p)continue;const sign=me(p)?1:-1,tg=targets(s.b,k);
+for(const q of tg)if([27,28,35,36].includes(q))c+=sign*.5;
+if('nbrq'.includes(p.toLowerCase()))m+=sign*tg.filter(q=>!s.b[q]||isW(s.b[q])!==isW(p)).length}
+center.push(clamp(5+c*.8));activity.push(clamp(5+m/4))});
+const e=g.states[Math.min(g.states.length-1,60)],files=Array(8).fill(0);e.b.forEach((p,i)=>{if(p===(white?'P':'p'))files[i%8]++});
+let doubled=0,iso=0;files.forEach((n,f)=>{if(n>1)doubled+=n-1;if(n&&!files[f-1]&&!files[f+1])iso+=n});
+const mine=res.filter((_,i)=>g.states[i].w===white),cnt=c=>mine.filter(r=>r.c===c).length;
+return[
+['Vývin figur',clamp(10-left*2-(castled&&castled<=12?0:1)-(earlyQ?1.5:0)-repeat*.7),`${4-left}/4 lehkých figur venku do 10. tahu.${earlyQ?' Dáma šla ven brzy.':''}${repeat?' Některé figury táhly opakovaně.':''}`],
+['Bezpečí krále',avg(safety),castled?`Rošáda v ${castled}. tahu.`:'Rošádu jsi neudělal.'],
+['Kontrola středu',avg(center),'Pěšci a figury mířící na d4, d5, e4, e5.'],
+['Aktivita figur',avg(activity),'Kolik polí tvoje figury ovládají oproti soupeři.'],
+['Pěšcová struktura',clamp(10-doubled*1.5-iso*1.2),`Zdvojení: ${doubled}, izolovaní: ${iso}.`],
+['Taktika',clamp(10-cnt('blunder')*2.5-cnt('mistake')*1.2-cnt('miss')*1.5),`Hrubky: ${cnt('blunder')}, chyby: ${cnt('mistake')}, promarněné šance: ${cnt('miss')}.`]]}
+
+function show(id){for(const x of['home','loading','game'])$(x).classList.toggle('hide',x!==id);scrollTo(0,0)}
+async function analyze(text,myW){const my=++run;try{const g=parsePgn(text);show('loading');$('prog').value=0;$('ltext').textContent='Načítám engine…';
+await getEngine();const ev=[],ms=+$('speed').value;
+for(let i=0;i<g.states.length;i++){ev.push(await evalPos(g.states[i],ms));if(my!==run)return;$('prog').value=100*(i+1)/g.states.length;$('ltext').textContent=`Pozice ${i+1} z ${g.states.length}. Nech aplikaci otevřenou.`}
+G={...g,ev,res:classify(g,ev),myW};flip=!myW;ply=0;T=null;
+G.mist=G.res.map((r,i)=>i).filter(i=>G.states[i].w===myW&&['mistake','blunder','miss'].includes(G.res[i].c));
+show('game');setTab('review');renderStats()}catch(e){if(my!==run)return;show('home');$('msg').textContent=e.message;scrollTo(0,0)}}
+
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+function drawBoard(s,o={}){const B=$('board');B.innerHTML='';const dots=sel>=0?legal(s).filter(m=>m.f===sel).map(m=>m.t):[];
+for(let v=0;v<64;v++){const i=flip?63-v:v,p=s.b[i],d=document.createElement('div');
+d.className='sq '+(((i>>3)+i)%2?'d':'l')+(p?isW(p)?' wp':' bp':'')+(o.last&&(o.last.f===i||o.last.t===i)?' last':'')+(sel===i?' sel':'')+(dots.includes(i)?' dot':'')+(o.mark===i?' sel':'');
+d.textContent=p?GL[p.toLowerCase()]+'\uFE0E':'';d.dataset.i=i;
+if(o.badge&&o.last.t===i){const c=CLS[o.badge],b=document.createElement('span');b.className='badge';b.style.background=c[2];b.textContent=c[1];d.append(b)}
+B.append(d)}
+if(o.arrow){const xy=i=>{const v=flip?63-i:i;return[(v%8)+.5,(v>>3)+.5]},[a,b]=xy(sqIdx(o.arrow.slice(0,2))),[c,d]=xy(sqIdx(o.arrow.slice(2,4))),an=Math.atan2(d-b,c-a),pt=(l,t)=>`${c-l*Math.cos(an+t)},${d-l*Math.sin(an+t)}`;
+B.insertAdjacentHTML('beforeend',`<svg class="arrow" viewBox="0 0 8 8"><g stroke="#2e9e4f" fill="#2e9e4f" opacity=".8"><line x1="${a}" y1="${b}" x2="${c-.25*Math.cos(an)}" y2="${d-.25*Math.sin(an)}" stroke-width=".18"/><polygon stroke="none" points="${c},${d} ${pt(.45,.5)} ${pt(.45,-.5)}"/></g></svg>`)}}
+const esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const player=w=>`${G.head[w?'White':'Black']||(w?'Bílý':'Černý')} ${G.head[w?'WhiteElo':'BlackElo']?'('+G.head[w?'WhiteElo':'BlackElo']+')':''}`;
+const whiteCp=i=>G.states[i].w?G.ev[i].cp:-G.ev[i].cp;
+const tag=c=>`<span class="tag" style="background:${CLS[c][2]}">${CLS[c][1]}</span><b>${CLS[c][0]}</b>`;
+const bestSan=i=>{const m=fromUci(G.states[i],G.res[i].best||'');return m?san(G.states[i],m):''};
+function names(){$('top').textContent=player(flip);$('bottom').textContent=player(!flip)}
+
+function renderReview(){sel=-1;const i=ply-1,r=G.res[i],s=G.states[ply];names();
+const showBest=r&&!['best','great','brilliant','book','forced'].includes(r.c);
+drawBoard(s,r?{last:G.moves[i].m,badge:r.c}:{});
+if(showBest&&r.best){drawBoard(s,{last:G.moves[i].m,badge:r.c,arrow:r.best})}
+const cp=whiteCp(ply);$('fill').style.height=win(cp)+'%';$('fill').parentElement.style.flexDirection=flip?'column':'column-reverse';
+const score=Math.abs(cp)>9000?(Math.abs(cp)===10000?'mat':'mat v '+(10000-Math.abs(cp))):(cp>0?'+':'')+(cp/100).toFixed(1);
+$('info').innerHTML=r?`${tag(r.c)} ${Math.ceil(ply/2)}. ${i%2?'… ':''}${G.moves[i].san} <span class="mut">(${score})</span><br><span class="mut">${CLS[r.c][3]}${showBest?' Lepší bylo <b>'+bestSan(i)+'</b> (zelená šipka).':''}</span>`:`<b>Začátek partie</b><br><span class="mut">Mačkej ▶ a projdi tahy.</span>`;
+[...$('moves').children].forEach((b,k)=>b.classList.toggle('cur',k===i));
+const cur=$('moves').children[i];if(cur)$('moves').scrollLeft=cur.offsetLeft-$('moves').offsetLeft-100;
+const n=G.states.length-1||1,pts=G.states.map((_,k)=>`${100*k/n},${100-win(whiteCp(k))}`).join(' ');
+$('graph').innerHTML=`<polygon fill="#f4f4f4" points="0,100 ${pts} 100,100"/><line x1="${100*ply/n}" x2="${100*ply/n}" y1="0" y2="100" stroke="#f2c94c" stroke-width="1"/>`}
+const go=n=>{ply=Math.max(0,Math.min(G.moves.length,n));renderReview()};
+
+function startTrain(k){if(!G.mist.length){drawBoard(G.states[0]);$('info').innerHTML='<b>V téhle partii nemáš žádnou chybu k procvičení.</b><br><span class="mut">Zkus rozebrat jinou hru.</span>';T=null;return}
+const idx=G.mist[k%G.mist.length];T={k:k%G.mist.length,i:idx,done:false,busy:false,hint:false};sel=-1;flip=!G.myW;names();
+$('fill').style.height=win(whiteCp(idx))+'%';drawBoard(G.states[idx]);
+$('info').innerHTML=`<b>Chyba ${T.k+1} z ${G.mist.length}: najdi lepší tah.</b><br><span class="mut">V partii jsi zahrál ${G.moves[idx].san} ${CLS[G.res[idx].c][1]}</span>`}
+async function tryMove(m){const t=T,s=G.states[t.i],n=play(s,m),name=san(s,m);t.busy=true;sel=-1;drawBoard(n,{last:m});$('info').textContent='Kontroluju '+name+'…';
+let good=uci(m)===G.res[t.i].best;
+if(!good){const e=await evalPos(n,1000);good=win(G.ev[t.i].cp)-(100-win(e.cp))<5}
+if(T!==t)return;t.busy=false;
+if(good){t.done=true;drawBoard(n,{last:m,badge:uci(m)===G.res[t.i].best?'best':'excellent'});$('info').innerHTML=`<b>Správně! ${name}</b><br><span class="mut">Pokračuj na další chybu.</span>`}
+else{drawBoard(s);$('info').innerHTML=`<b>${name} nestačí.</b><br><span class="mut">Zkus to znovu.</span>`}}
+$('board').onclick=e=>{const d=e.target.closest('.sq');if(!d||tab!=='train'||!T||T.done||T.busy)return;const i=+d.dataset.i,s=G.states[T.i];
+const opts=legal(s).filter(m=>m.f===sel&&m.t===i);
+if(opts.length){let m=opts[0];if(opts.length>1){const c=(prompt('Proměnit na: q = dáma, r = věž, b = střelec, n = jezdec','q')||'q').toLowerCase();m=opts.find(x=>x.p===c)||opts[0]}tryMove(m);return}
+sel=s.b[i]&&isW(s.b[i])===s.w?i:-1;drawBoard(s)};
+
+function renderStats(){const R=G.res,side=w=>R.filter((_,i)=>G.states[i].w===w),f=x=>x===null?'–':x.toFixed(1);
+const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`,acc=(w,p)=>f(avg(side(w).filter(r=>p===undefined||r.phase===p).map(r=>r.acc)));
+const me=G.myW;let h=`<h2>Přesnost</h2>${G.head.ECOUrl?'<p class="mut">'+esc(decodeURIComponent(G.head.ECOUrl.split('/').pop()).replace(/-/g,' '))+'</p>':''}<table><tr><th></th><th>Ty</th><th>Soupeř</th></tr>`;
+h+=row('<b>Celá hra</b>',acc(me),acc(!me))+row('Zahájení',acc(me,0),acc(!me,0))+row('Střední hra',acc(me,1),acc(!me,1))+row('Koncovka',acc(me,2),acc(!me,2));
+h+='</table><h2>Tahy</h2><table><tr><th></th><th>Ty</th><th>Soupeř</th></tr>';
+for(const k in CLS)h+=row(tag(k),side(me).filter(r=>r.c===k).length,side(!me).filter(r=>r.c===k).length);
+h+='</table><h2>Jak jsi hrál</h2>';
+for(const[n,v,t]of skills(G,R,me))h+=`<div class="skill"><b>${n}: ${v===null?'hra byla moc krátká':v.toFixed(1)+' / 10'}</b><div class="meter"><i style="width:${(v||0)*10}%"></i></div><div class="mut">${t}</div></div>`;
+$('stats').innerHTML=h;
+$('moves').innerHTML='';G.moves.forEach((m,i)=>{const b=document.createElement('button'),c=CLS[R[i].c];b.innerHTML=`${i%2?'':(i/2+1)+'. '}${m.san} <b style="color:${c[2]}">${c[1]}</b>`;b.onclick=()=>go(i+1);$('moves').append(b)});renderReview()}
+
+function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('cur',b.dataset.t===t));
+for(const x of['review','train','stats','legend'])$(x).classList.toggle('hide',x!==t);$('play').classList.toggle('hide',t==='stats'||t==='legend');
+T=null;sel=-1;if(t==='review'){if($('moves').children.length)renderReview()}if(t==='train')startTrain(0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$('legend').innerHTML='<h2>Co znamenají značky</h2>'+Object.keys(CLS).map(k=>`<p class="skill">${tag(k)}<br><span class="mut">${CLS[k][3]}</span></p>`).join('');
+$('first').onclick=()=>go(0);$('prev').onclick=()=>go(ply-1);$('next').onclick=()=>go(ply+1);$('end').onclick=()=>go(G.moves.length);
+$('flip').onclick=()=>{flip=!flip;if(tab==='review')renderReview();else if(T){names();drawBoard(G.states[T.i])}};
+$('back').onclick=()=>{T=null;show('home')};$('cancel').onclick=()=>{run++;engine=null;show('home')};
+$('nextm').onclick=()=>startTrain(T?T.k+1:0);$('again').onclick=()=>startTrain(T?T.k:0);
+$('hint').onclick=()=>{if(!T||T.done||T.busy)return;const f=sqIdx(G.res[T.i].best.slice(0,2));sel=-1;drawBoard(G.states[T.i],{mark:f});$('info').innerHTML='<b>Táhni zvýrazněnou figurou.</b>'};
+$('solve').onclick=()=>{if(!T||T.busy)return;T.done=true;sel=-1;drawBoard(G.states[T.i],{arrow:G.res[T.i].best});$('info').innerHTML=`<b>Nejlepší bylo ${bestSan(T.i)}.</b>`};
+$('go').onclick=()=>{$('msg').textContent='';if(!$('pgn').value.trim()){$('pgn').focus();return}analyze($('pgn').value,$('side').value==='w')};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('pgn').value=await f.text()};
+
+async function getJson(u){const r=await fetch(u);if(r.status===404)throw new Error('Takový účet na chess.com není.');if(!r.ok)throw new Error('Chess.com teď neodpovídá, zkus to za chvíli.');return r.json()}
+let user='';
+async function loadMonth(url){$('msg').textContent='Načítám hry…';$('games').innerHTML='';try{
+const list=(await getJson(url)).games.filter(g=>g.pgn&&g.rules==='chess').reverse();$('msg').textContent=list.length?'Ťukni na hru, kterou chceš rozebrat.':'V tomhle měsíci nejsou žádné hry.';
+for(const g of list){const w=g.white.username.toLowerCase()===user,me=w?g.white:g.black,op=w?g.black:g.white,b=document.createElement('button');b.className='game';
+const res=me.result==='win'?'Výhra':op.result==='win'?'Prohra':'Remíza';
+b.innerHTML=`<b>${res} proti ${esc(op.username)} (${op.rating})</b><span class="mut">${w?'bílé':'černé'}, ${esc(g.time_class)}, ${new Date(g.end_time*1000).toLocaleDateString('cs-CZ')}</span>`;
+b.onclick=()=>analyze(g.pgn,w);$('games').append(b)}}catch(e){$('msg').textContent=e.message}}
+$('find').onclick=async()=>{user=$('user').value.trim().toLowerCase();if(!user){$('user').focus();return}$('msg').textContent='Hledám účet…';$('games').innerHTML='';$('month').classList.add('hide');
+try{const a=(await getJson(`https://api.chess.com/pub/player/${encodeURIComponent(user)}/games/archives`)).archives.reverse();
+if(!a.length){$('msg').textContent='Tenhle účet zatím nemá žádné hry.';return}
+history.replaceState(null,'','#'+encodeURIComponent(user));
+$('month').innerHTML=a.map(u=>`<option value="${u}">${u.split('/').slice(-2).reverse().join('/')}</option>`).join('');$('month').classList.remove('hide');loadMonth(a[0])}
+catch(e){$('msg').textContent=e instanceof TypeError?'Nejde se připojit. Zkontroluj internet.':e.message}};
+$('month').onchange=e=>loadMonth(e.target.value);$('user').onkeydown=e=>{if(e.key==='Enter')$('find').click()};
+if(location.hash.length>1){$('user').value=decodeURIComponent(location.hash.slice(1));$('find').click()}
+</script></body></html>
